@@ -2,30 +2,30 @@
 Changelog for package ros2topic
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.42.2 (2026-11-03)
--------------------
-* Fix typo in subscriber timeout message (`#1347 <https://github.com/ros2/ros2cli//issues/1347>`_)
-* Contributors: VIVIYAN PRINCE P
+0.40.11 (2026-12-07)
+--------------------
 
-0.42.1 (2026-10-23)
--------------------
-* Make ros2 topic delay precision configurable (`#1273 <https://github.com/ros2/ros2cli//issues/1273>`_)
-* Fixes `#1306 <https://github.com/ros2/ros2cli//issues/1306>`_ (`#1317 <https://github.com/ros2/ros2cli//issues/1317>`_)
-* Add --count alias to list, find and nodes verbs (`#1312 <https://github.com/ros2/ros2cli//issues/1312>`_)
-* Remove unused main args from test fixtures (`#1299 <https://github.com/ros2/ros2cli//issues/1299>`_)
-* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
-* Contributors: Danil Belov, Elan Hasson, Michael Carroll, Sruthika R, Sylvester Kaczmarek
+* Fix flaky ``ros2topic echo`` tests due to lost-message reports (`#1383 <https://github.com/ros2/ros2cli/issues/1383>`_) (`#1384 <https://github.com/ros2/ros2cli/issues/1384>`_)
+* Use ``EventsExecutor`` in ``ros2 topic hz`` (`#1365 <https://github.com/ros2/ros2cli/issues/1365>`_) (`#1367 <https://github.com/ros2/ros2cli/issues/1367>`_)
+* Add acceptable buffer backends option to ``ros2 topic hz`` (`#1355 <https://github.com/ros2/ros2cli/issues/1355>`_) (`#1363 <https://github.com/ros2/ros2cli/issues/1363>`_)
+* Fix ``ros2 topic hz`` crash when a topic type cannot be resolved (`#1360 <https://github.com/ros2/ros2cli/issues/1360>`_) (`#1361 <https://github.com/ros2/ros2cli/issues/1361>`_)
+* Accept CDR encapsulation padding bits in ``test_echo_raw`` (`#1353 <https://github.com/ros2/ros2cli/issues/1353>`_) (`#1354 <https://github.com/ros2/ros2cli/issues/1354>`_)
+* Fix typo in subscriber timeout message (`#1347 <https://github.com/ros2/ros2cli/issues/1347>`_) (`#1348 <https://github.com/ros2/ros2cli/issues/1348>`_)
+* Contributors: Alejandro Hernández Cordero, Ayman El Balaa, CY Chen, Christophe Bedard, Maurice Alexander Purnawan, Michael Carroll, Miguel Company, Viviyan Prince P
 
-0.42.0 (2026-09-01)
+0.40.10 (2026-10-23)
+--------------------
+* Fixes `#1306 <https://github.com/ros2/ros2cli//issues/1306>`_ (`#1317 <https://github.com/ros2/ros2cli//issues/1317>`_) (`#1327 <https://github.com/ros2/ros2cli//issues/1327>`_)
+* Contributors: mergify[bot]
+
+0.40.9 (2026-09-01)
 -------------------
 
-0.41.1 (2026-07-15)
+0.40.8 (2026-07-15)
 -------------------
+* Merge pull request `#1232 <https://github.com/ros2/ros2cli//issues/1232>`_ from ros2/mergify/bp/lyrical/pr-1227
 * Add unit tests for sub-command tab completers (`#1227 <https://github.com/ros2/ros2cli//issues/1227>`_)
-* Contributors: MzKyle
-
-0.41.0 (2026-05-06)
--------------------
+* Contributors: MzKyle, Skyler Medeiros
 
 0.40.7 (2026-04-30)
 -------------------

@@ -2,25 +2,22 @@
 Changelog for package ros2doctor
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.42.2 (2026-11-03)
+0.40.11 (2026-12-07)
+--------------------
+
+* Use RMW isolation in ``ros2doctor`` ``test_api`` (`#1389 <https://github.com/ros2/ros2cli/issues/1389>`_) (`#1394 <https://github.com/ros2/ros2cli/issues/1394>`_)
+* Add ``FASTDDS_DEFAULT_PROFILES_FILE`` to ``ros2doctor``'s environment variables (`#1380 <https://github.com/ros2/ros2cli/issues/1380>`_) (`#1388 <https://github.com/ros2/ros2cli/issues/1388>`_)
+* Fix wrong and missing ``rmw_connextdds`` environment variables in ``ros2doctor`` (`#1377 <https://github.com/ros2/ros2cli/issues/1377>`_) (`#1379 <https://github.com/ros2/ros2cli/issues/1379>`_)
+* Fix missing comma in ``ros2doctor``'s list of ROS environment variables (`#1371 <https://github.com/ros2/ros2cli/issues/1371>`_) (`#1376 <https://github.com/ros2/ros2cli/issues/1376>`_)
+* Contributors: Abderahmane BENALI, Christophe Bedard
+
+0.40.10 (2026-10-23)
+--------------------
+
+0.40.9 (2026-09-01)
 -------------------
 
-0.42.1 (2026-10-23)
--------------------
-* Remove rmw_fastrtps_dynamic_cpp (`#1331 <https://github.com/ros2/ros2cli//issues/1331>`_)
-* Remove unused main args from test fixtures (`#1299 <https://github.com/ros2/ros2cli//issues/1299>`_)
-* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
-* Contributors: Christophe Bedard, Danil Belov, Michael Carroll
-
-0.42.0 (2026-09-01)
--------------------
-* Add multicast options to ros2 doctor hello (`#1267 <https://github.com/ros2/ros2cli/issues/1267>`_)
-* Contributors: Miko Parkkinen
-
-0.41.1 (2026-07-15)
--------------------
-
-0.41.0 (2026-05-06)
+0.40.8 (2026-07-15)
 -------------------
 
 0.40.7 (2026-04-30)

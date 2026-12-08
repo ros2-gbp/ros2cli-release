@@ -2,25 +2,19 @@
 Changelog for package ros2param
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.42.2 (2026-11-03)
+0.40.11 (2026-12-07)
+--------------------
+
+0.40.10 (2026-10-23)
+--------------------
+
+0.40.9 (2026-09-01)
 -------------------
 
-0.42.1 (2026-10-23)
+0.40.8 (2026-07-15)
 -------------------
-* Remove unused main args from test fixtures (`#1299 <https://github.com/ros2/ros2cli//issues/1299>`_)
-* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
-* Contributors: Danil Belov, Michael Carroll
-
-0.42.0 (2026-09-01)
--------------------
-
-0.41.1 (2026-07-15)
--------------------
-* ros2param: fix parameter delete typo (use instance instead of class) (`#1243 <https://github.com/ros2/ros2cli//issues/1243>`_)
-* Contributors: longway
-
-0.41.0 (2026-05-06)
--------------------
+* ros2param: fix parameter delete typo (use instance instead of class) (`#1243 <https://github.com/ros2/ros2cli//issues/1243>`_) (`#1250 <https://github.com/ros2/ros2cli//issues/1250>`_)
+* Contributors: mergify[bot]
 
 0.40.7 (2026-04-30)
 -------------------
