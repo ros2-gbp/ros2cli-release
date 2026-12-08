@@ -41,6 +41,7 @@ import rclpy
 from rclpy.clock import Clock
 from rclpy.clock import ClockType
 from rclpy.executors import ExternalShutdownException
+from rclpy.experimental import EventsExecutor
 
 from ros2cli.helpers import interactive_select
 from ros2cli.node.direct import add_arguments as add_direct_node_arguments
@@ -81,6 +82,14 @@ class HzVerb(VerbExtension):
             dest='all_topics', default=False, action='store_true',
             help='subscribe to all available topics')
         add_qos_arguments(parser, 'subscribe', 'sensor_data')
+        parser.add_argument(
+            '--acceptable-buffer-backends', metavar='BACKENDS',
+            help='comma-separated buffer backend names to accept, or "any" for all installed '
+                 'backends; names are normalized to lowercase and CPU is always acceptable '
+                 '(default: CPU-only). Specifying this argument also enables message '
+                 'deserialization for all incoming messages, regardless of whether they '
+                 'contain CPU or non-CPU buffer data. Empty or CPU-only selections behave '
+                 'as if this argument were omitted.')
         parser.add_argument(
             '--window', '-w',
             dest='window_size', type=positive_int, default=DEFAULT_WINDOW_SIZE,
@@ -149,7 +158,8 @@ def main(args):
         return _rostopic_hz(
             node.node, topics, qos_args=args, window_size=args.window_size,
             filter_expr=filter_expr, use_wtime=args.use_wtime,
-            all_topics=args.all_topics)
+            all_topics=args.all_topics,
+            acceptable_buffer_backends=args.acceptable_buffer_backends)
 
 
 class ROSTopicHz(object):
@@ -337,7 +347,7 @@ def _get_ascii_table(header, cols):
 
 
 def _rostopic_hz(node, topics, qos_args, window_size=DEFAULT_WINDOW_SIZE, filter_expr=None,
-                 use_wtime=False, all_topics=False):
+                 use_wtime=False, all_topics=False, acceptable_buffer_backends=None):
     """
     Periodically print the publishing rate of a topic to console until shutdown.
 
@@ -346,7 +356,15 @@ def _rostopic_hz(node, topics, qos_args, window_size=DEFAULT_WINDOW_SIZE, filter
     :param window_size: number of messages to average over, -1 for infinite, ``int``
     :param filter_expr: Python filter expression that is called with m, the message instance
     :param all_topics: whether all topics are being monitored, ``bool``
+    :param acceptable_buffer_backends: acceptable buffer backend names, or "any"
     """
+    if acceptable_buffer_backends is not None:
+        backends = list(dict.fromkeys(
+            backend.strip().lower() for backend in acceptable_buffer_backends.split(',')
+            if backend.strip()))
+        acceptable_buffer_backends = (
+            ','.join(backends) if any(backend != 'cpu' for backend in backends) else None)
+
     # pause hz until topic is published
     rt = ROSTopicHz(node, window_size, filter_expr=filter_expr, use_wtime=use_wtime)
     topics_len = len(topics)
@@ -362,23 +380,33 @@ def _rostopic_hz(node, topics, qos_args, window_size=DEFAULT_WINDOW_SIZE, filter
 
         qos_profile = choose_qos(node, topic_name=topic, qos_args=qos_args)
 
+        subscription_options = {}
+        if acceptable_buffer_backends is not None:
+            subscription_options['acceptable_buffer_backends'] = acceptable_buffer_backends
+        # Native buffers must be reconstructed through the typed take path.
+        # A raw subscription only returns serialized bytes.
         node.create_subscription(
             msg_class,
             topic,
             functools.partial(rt.callback_hz, topic=topic),
             qos_profile,
-            raw=filter_expr is None)
+            raw=filter_expr is None and acceptable_buffer_backends is None,
+            **subscription_options)
         if topics_len > 1:
             print('Subscribed to [%s]' % topic)
 
     # remove the topics from the list if failed to find message type
-    while (topic in topics_to_be_removed):
+    for topic in topics_to_be_removed:
         topics.remove(topic)
     if len(topics) == 0:
         node.destroy_node()
         rclpy.try_shutdown()
         return 1
 
+    # The EventsExecutor dispatches subscription callbacks with far less
+    # per-message overhead than the default executor, which otherwise caps the
+    # rate hz can observe at a few kHz.
+    executor = EventsExecutor()
     try:
         def thread_func():
             while rclpy.ok():
@@ -387,10 +415,13 @@ def _rostopic_hz(node, topics, qos_args, window_size=DEFAULT_WINDOW_SIZE, filter
 
         print_thread = threading.Thread(target=thread_func)
         print_thread.start()
-        rclpy.spin(node)
+        executor.add_node(node)
+        executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
+        executor.remove_node(node)
+        executor.shutdown()
         node.destroy_node()
         rclpy.try_shutdown()
         print_thread.join()
