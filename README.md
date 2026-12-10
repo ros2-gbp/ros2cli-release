@@ -1,3 +1,42 @@
+## ros2cli (rolling) - 0.43.0-1
+
+The packages in the `ros2cli` repository were released into the `rolling` distro by running `/usr/bin/bloom-release --rosdistro rolling --track rolling -y --no-web --override-release-repository-push-url https://github.com/ros2-gbp/ros2cli-release.git ros2cli` on `Thu, 10 Dec 2026 04:11:41 -0000`
+
+These packages were released:
+- `ros2action`
+- `ros2cli`
+- `ros2cli_test_interfaces`
+- `ros2component`
+- `ros2doctor`
+- `ros2interface`
+- `ros2lifecycle`
+- `ros2lifecycle_test_fixtures`
+- `ros2log`
+- `ros2multicast`
+- `ros2node`
+- `ros2param`
+- `ros2pkg`
+- `ros2run`
+- `ros2service`
+- `ros2topic`
+
+Version of package(s) in repository `ros2cli`:
+
+- upstream repository: https://github.com/ros2/ros2cli
+- release repository: https://github.com/ros2-gbp/ros2cli-release.git
+- rosdistro version: `0.42.2-1`
+- old version: `0.42.2-1`
+- new version: `0.43.0-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## ros2cli (lyrical) - 0.40.11-2
 
 The packages in the `ros2cli` repository were released into the `lyrical` distro by running `/usr/bin/bloom-release --rosdistro lyrical --override-release-repository-push-url git@github.com:ros2-gbp/ros2cli-release.git ros2cli` on `Tue, 08 Dec 2026 00:41:55 -0000`
