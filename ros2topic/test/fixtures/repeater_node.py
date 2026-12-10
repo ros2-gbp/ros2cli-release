@@ -18,7 +18,6 @@ import sys
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from rclpy.qos import qos_profile_system_default
 from rclpy.utilities import remove_ros_args
 from rosidl_runtime_py.utilities import get_message
 
@@ -29,9 +28,9 @@ class RepeaterNode(Node):
         super().__init__('repeater_node')
         self.message_type = message_type
         self.pub = self.create_publisher(
-            self.message_type, '~/output', qos_profile_system_default
+            self.message_type, '~/output', 10
         )
-        self.tmr = self.create_timer(1.0, self.callback)
+        self.tmr = self.create_timer(0.1, self.callback)
 
     def callback(self):
         self.pub.publish(self.message_type())
@@ -46,11 +45,11 @@ def parse_arguments(args=None):
     return parser.parse_args(args=remove_ros_args(args))
 
 
-def main(args=None):
+def main():
     try:
-        parsed_args = parse_arguments(args=args)
+        parsed_args = parse_arguments(args=sys.argv[1:])
 
-        with rclpy.init(args=args):
+        with rclpy.init():
             node = RepeaterNode(message_type=parsed_args.message_type)
             rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
@@ -58,4 +57,4 @@ def main(args=None):
 
 
 if __name__ == '__main__':
-    main(args=sys.argv[1:])
+    main()

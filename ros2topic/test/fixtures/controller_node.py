@@ -17,7 +17,6 @@ from geometry_msgs.msg import TwistStamped
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from rclpy.qos import qos_profile_system_default
 
 
 class ControllerNode(Node):
@@ -25,9 +24,9 @@ class ControllerNode(Node):
     def __init__(self):
         super().__init__('controller')
         self.pub = self.create_publisher(
-            TwistStamped, 'cmd_vel', qos_profile_system_default
+            TwistStamped, 'cmd_vel', 10
         )
-        self.tmr = self.create_timer(1.0, self.callback)
+        self.tmr = self.create_timer(0.1, self.callback)
 
     def callback(self):
         msg = TwistStamped()
@@ -36,9 +35,9 @@ class ControllerNode(Node):
         self.pub.publish(msg)
 
 
-def main(args=None):
+def main():
     try:
-        with rclpy.init(args=args):
+        with rclpy.init():
             node = ControllerNode()
             rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
