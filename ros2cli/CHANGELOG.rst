@@ -2,54 +2,47 @@
 Changelog for package ros2cli
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.43.0 (2026-12-09)
--------------------
-* Don't parse pytest's arguments in test_default_arguments (`#1399 <https://github.com/ros2/ros2cli/issues/1399>`_)
+0.40.12 (2026-12-23)
+--------------------
+* Fix empty and invalid ROS_DOMAIN_ID in the daemon (backport `#1403 <https://github.com/ros2/ros2cli/issues/1403>`_) (`#1456 <https://github.com/ros2/ros2cli/issues/1456>`_)
+  * Fix empty and invalid ROS_DOMAIN_ID in the daemon (`#1403 <https://github.com/ros2/ros2cli/issues/1403>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+  (cherry picked from commit ccc9fc598208e396154771b5e1b6e52de18ec0d9)
+  # Conflicts:
+  #	ros2cli/ros2cli/helpers.py
+  * Fix conflicts
+  Resolve get_ros_domain_id() to the rolling version, which also brings
+  the integer check from `#1296 <https://github.com/ros2/ros2cli/issues/1296>`_ that `#1403 <https://github.com/ros2/ros2cli/issues/1403>`_ builds on.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  ---------
+  Co-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Don't parse pytest's arguments in test_default_arguments (`#1399 <https://github.com/ros2/ros2cli/issues/1399>`_) (`#1400 <https://github.com/ros2/ros2cli/issues/1400>`_)
   parse_args() with no arguments parses sys.argv, which is pytest's
   command line, so the test failed whenever pytest was given any
   arguments.  Pass an empty list as the other tests in the file do.
+  (cherry picked from commit 2f1ec756d37f0a9ea44a9a7cad6ede0b289566f5)
+  Co-authored-by: Chris Lalancette <clalancette@gmail.com>
   Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* Look up the ros2cli entry points only once per command level (`#1364 <https://github.com/ros2/ros2cli/issues/1364>`_)
-  add_subparsers_on_demand() called get_entry_points() to find the names
-  of the commands or verbs, and then load_entry_points() called it again
-  to load the selected one.  Each call scans the metadata of every
-  installed distribution, which takes about 20 ms in a full workspace.
-  This doesn't seem like much, but it happens for every ros2
-  command invocation, so it adds up.
-  Pass the entry points that were already looked up through
-  get_command_extensions() and instantiate_extensions() to
-  load_entry_points(), so each level of the command line is only scanned
-  once.
-  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* Contributors: Chris Lalancette
+* Contributors: mergify[bot]
 
-0.42.2 (2026-11-03)
--------------------
-* Add color output utilities and tests (`#1248 <https://github.com/ros2/ros2cli//issues/1248>`_)
-* Contributors: Peng Wang
+0.40.11 (2026-12-07)
+--------------------
 
-0.42.1 (2026-10-23)
--------------------
-* Accept loopback clients in LocalXMLRPCServer (`#1241 <https://github.com/ros2/ros2cli//issues/1241>`_)
-* Added valid integer value checking to avoid an uncaught ValueError (`#1296 <https://github.com/ros2/ros2cli//issues/1296>`_)
-* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
-* Contributors: JasperGrant, Michael Carroll
+0.40.10 (2026-10-23)
+--------------------
+* Accept loopback clients in LocalXMLRPCServer (`#1241 <https://github.com/ros2/ros2cli//issues/1241>`_) (`#1338 <https://github.com/ros2/ros2cli//issues/1338>`_)
+* Contributors: mergify[bot]
 
-0.42.0 (2026-09-01)
+0.40.9 (2026-09-01)
 -------------------
-* Keep leading '~' unquoted in zsh completion. (`#1279 <https://github.com/ros2/ros2cli/issues/1279>`_) (`#1281 <https://github.com/ros2/ros2cli/issues/1281>`_)
-* support ""ros2 action info (-v)" with ActionEndpointInfo. (`#1262 <https://github.com/ros2/ros2cli/issues/1262>`_)
-* Contributors: Tomoya Fujita
+* Keep leading '~' unquoted in zsh completion. (`#1279 <https://github.com/ros2/ros2cli/issues/1279>`_) (`#1281 <https://github.com/ros2/ros2cli/issues/1281>`_) (`#1284 <https://github.com/ros2/ros2cli/issues/1284>`_)
+* Contributors: mergify[bot]
 
-0.41.1 (2026-07-15)
+0.40.8 (2026-07-15)
 -------------------
-* Allow configuring the daemon inactivity timeout (`#1240 <https://github.com/ros2/ros2cli//issues/1240>`_)
-* ros2daemon also uses node logger to store log in the file system. (`#1237 <https://github.com/ros2/ros2cli//issues/1237>`_)
-* Check socket is actually freed and reusable during shutdown daemon. (`#1230 <https://github.com/ros2/ros2cli//issues/1230>`_)
-* Contributors: Abderahmane BENALI, Tomoya Fujita
-
-0.41.0 (2026-05-06)
--------------------
+* Check socket is actually freed and reusable during shutdown daemon. (`#1230 <https://github.com/ros2/ros2cli//issues/1230>`_) (`#1231 <https://github.com/ros2/ros2cli//issues/1231>`_)
+* Contributors: mergify[bot]
 
 0.40.7 (2026-04-30)
 -------------------

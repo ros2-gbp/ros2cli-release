@@ -35,11 +35,10 @@ _extension_instances = {}
 
 
 def instantiate_extensions(
-    group_name, *, exclude_names=None, unique_instance=False,
-    entry_points=None
+    group_name, *, exclude_names=None, unique_instance=False
 ):
     extension_types = load_entry_points(
-        group_name, exclude_names=exclude_names, entry_points=entry_points)
+        group_name, exclude_names=exclude_names)
     extension_instances = {}
     for extension_name, extension_class in extension_types.items():
         extension_instance = _instantiate_extension(
