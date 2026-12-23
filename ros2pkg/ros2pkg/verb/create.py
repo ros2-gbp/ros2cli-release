@@ -92,6 +92,12 @@ class CreateVerb(VerbExtension):
             help='name of the empty library')
 
     def main(self, *, args):
+        try:
+            return self._create_package(args)
+        except OSError as e:
+            return f'Unable to create the package: {e}'
+
+    def _create_package(self, args):
 
         def get_git_config(key: str) -> Optional[str]:
             # retrieve a value from git config
@@ -142,8 +148,9 @@ class CreateVerb(VerbExtension):
                 buildtool_depends = ['ament_cmake_ros']
             else:
                 buildtool_depends = ['ament_cmake']
-
-        if args.build_type == 'ament_cargo':
+        elif args.build_type == 'cmake':
+            buildtool_depends = ['cmake']
+        elif args.build_type == 'ament_cargo':
             buildtool_depends = ['ament_cargo']
 
         test_dependencies = []
@@ -246,4 +253,5 @@ class CreateVerb(VerbExtension):
         else:
             print("\n[WARNING]: Unknown license '%s'.  This has been set in the package.xml, but "
                   'no LICENSE file has been created.\nIt is recommended to use one of the ament '
-                  'license identifiers:\n%s' % (args.license, '\n'.join(available_licenses)))
+                  'license identifiers:\n%s' % (args.license, '\n'.join(available_licenses)),
+                  file=sys.stderr)

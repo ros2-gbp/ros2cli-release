@@ -2,21 +2,37 @@
 Changelog for package ros2multicast
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2multicast: validate the arguments and report socket errors (`#1451 <https://github.com/ros2/ros2cli/issues/1451>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2multicast: print received data that is not text as bytes (`#1450 <https://github.com/ros2/ros2cli/issues/1450>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2multicast (`#1449 <https://github.com/ros2/ros2cli/issues/1449>`_)
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-* Skip multicast tests where sending is known to be broken on Windows (`#1333 <https://github.com/ros2/ros2cli//issues/1333>`_) (`#1334 <https://github.com/ros2/ros2cli//issues/1334>`_)
-* Contributors: mergify[bot]
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
+-------------------
+
+0.42.1 (2026-10-23)
+-------------------
+* Skip multicast tests where sending is known to be broken on Windows (`#1333 <https://github.com/ros2/ros2cli//issues/1333>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Michael Carroll
+
+0.42.0 (2026-09-01)
+-------------------
+
+0.41.1 (2026-07-15)
+-------------------
+
+0.41.0 (2026-05-06)
 -------------------
 
 0.40.7 (2026-04-30)

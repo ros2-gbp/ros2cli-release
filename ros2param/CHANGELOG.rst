@@ -2,22 +2,48 @@
 Changelog for package ros2param
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* ros2param dump: write unset parameters as comments (`#1398 <https://github.com/ros2/ros2cli/issues/1398>`_)
+  * ros2param dump: leave out parameters that are not set
+  * ros2param dump: list unset parameters as comments, add --include-unset
+  A declared parameter without a value is written as a '# not set: <name>'
+  comment after the values, so the dump stays loadable and the parameter is
+  still visible. --include-unset writes it as null, as before.
+  ---------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2 param get: select the parameter when only a node name is given (`#1418 <https://github.com/ros2/ros2cli/issues/1418>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Exit with an error when ros2 param verbs fail (`#1417 <https://github.com/ros2/ros2cli/issues/1417>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Support loading parameter files for all matching nodes (`#1278 <https://github.com/ros2/ros2cli/issues/1278>`_)
+* Add rosdoc2 documentation for ros2param (`#1416 <https://github.com/ros2/ros2cli/issues/1416>`_)
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash, Michael Carroll, Sylvester Kaczmarek
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
 -------------------
-* ros2param: fix parameter delete typo (use instance instead of class) (`#1243 <https://github.com/ros2/ros2cli//issues/1243>`_) (`#1250 <https://github.com/ros2/ros2cli//issues/1250>`_)
-* Contributors: mergify[bot]
+
+0.42.1 (2026-10-23)
+-------------------
+* Remove unused main args from test fixtures (`#1299 <https://github.com/ros2/ros2cli//issues/1299>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Danil Belov, Michael Carroll
+
+0.42.0 (2026-09-01)
+-------------------
+
+0.41.1 (2026-07-15)
+-------------------
+* ros2param: fix parameter delete typo (use instance instead of class) (`#1243 <https://github.com/ros2/ros2cli//issues/1243>`_)
+* Contributors: longway
+
+0.41.0 (2026-05-06)
+-------------------
 
 0.40.7 (2026-04-30)
 -------------------

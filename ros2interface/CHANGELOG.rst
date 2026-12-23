@@ -2,23 +2,43 @@
 Changelog for package ros2interface
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
-
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-* Fix/interface show suffix match (`#1315 <https://github.com/ros2/ros2cli//issues/1315>`_) (`#1319 <https://github.com/ros2/ros2cli//issues/1319>`_)
-* Contributors: mergify[bot]
-
-0.40.9 (2026-09-01)
+0.44.0 (2026-12-23)
 -------------------
-* fix non standard interface locations. (`#1186 <https://github.com/ros2/ros2cli/issues/1186>`_) (`#1283 <https://github.com/ros2/ros2cli/issues/1283>`_) (`#1288 <https://github.com/ros2/ros2cli/issues/1288>`_)
-* Contributors: mergify[bot]
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2interface: remove the whole trailing comment with --no-comments (`#1427 <https://github.com/ros2/ros2cli/issues/1427>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2interface: combine packages options and sort package output (`#1426 <https://github.com/ros2/ros2cli/issues/1426>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2interface: report errors in proto instead of a traceback (`#1425 <https://github.com/ros2/ros2cli/issues/1425>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2interface (`#1424 <https://github.com/ros2/ros2cli/issues/1424>`_)
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.8 (2026-07-15)
+0.43.0 (2026-12-09)
+-------------------
+
+0.42.2 (2026-11-03)
+-------------------
+
+0.42.1 (2026-10-23)
+-------------------
+* Fix/interface show suffix match (`#1315 <https://github.com/ros2/ros2cli//issues/1315>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Michael Carroll, Usama Jahangir
+
+0.42.0 (2026-09-01)
+-------------------
+* fix non standard interface locations. (`#1186 <https://github.com/ros2/ros2cli/issues/1186>`_) (`#1283 <https://github.com/ros2/ros2cli/issues/1283>`_)
+* Contributors: Alejandro Hernández Cordero
+
+0.41.1 (2026-07-15)
+-------------------
+* Fix ros2 interface show --no-comments leaving bare # lines (`#1257 <https://github.com/ros2/ros2cli//issues/1257>`_)
+* Contributors: FAN YUCHEN
+
+0.41.0 (2026-05-06)
 -------------------
 
 0.40.7 (2026-04-30)

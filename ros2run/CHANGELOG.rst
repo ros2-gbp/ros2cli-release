@@ -2,23 +2,41 @@
 Changelog for package ros2run
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2run: exit with 128 + N when the executable is killed by signal N (`#1432 <https://github.com/ros2/ros2cli/issues/1432>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2run: say which executable was not found (`#1433 <https://github.com/ros2/ros2cli/issues/1433>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2run: pass a '--' after the executable name to the executable (`#1454 <https://github.com/ros2/ros2cli/issues/1454>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2run (`#1431 <https://github.com/ros2/ros2cli/issues/1431>`_)
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
 -------------------
-* Merge pull request `#1232 <https://github.com/ros2/ros2cli//issues/1232>`_ from ros2/mergify/bp/lyrical/pr-1227
+
+0.42.1 (2026-10-23)
+-------------------
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Michael Carroll
+
+0.42.0 (2026-09-01)
+-------------------
+
+0.41.1 (2026-07-15)
+-------------------
 * Add unit tests for sub-command tab completers (`#1227 <https://github.com/ros2/ros2cli//issues/1227>`_)
-* Contributors: MzKyle, Skyler Medeiros
+* Contributors: MzKyle
+
+0.41.0 (2026-05-06)
+-------------------
 
 0.40.7 (2026-04-30)
 -------------------

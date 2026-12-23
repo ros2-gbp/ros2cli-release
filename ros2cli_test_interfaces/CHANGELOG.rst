@@ -2,39 +2,33 @@
 Changelog for package ros2cli_test_interfaces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
-* Remove ADD_LINTER_TESTS from generated-code lint on interface packages (`#1343 <https://github.com/ros2/ros2cli/issues/1343>`_) (`#1466 <https://github.com/ros2/ros2cli/issues/1466>`_)
-  rosidl_generate_interfaces(... ADD_LINTER_TESTS) makes the generator
-  lint its own generated C/C++/Python message bindings (cpplint,
-  cppcheck, uncrustify, mypy) as part of every colcon test run of this
-  package. That check belongs to the generator test suite
-  (ros2/rosidl rosidl_generator_tests), which exists to catch style
-  regressions in the generator itself - it is not actionable from an
-  interface package, since any failure here is a rosidl bug, not
-  something this package can fix.
-  On CI dashboards this shows up as a large, mostly-fixed chunk of test
-  wall-clock time spent relinting generated code on every build,
-  disproportionately so on Windows where each lint invocation is a
-  separate subprocess spawn. See
-  https://github.com/mjcarroll/ros-project-management/issues/19 for the
-  measurements.
-  (cherry picked from commit 263532ff00ca8ee111b39ef8056293ee28c7cc7b)
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* Contributors: Audrow Nash
+
+0.43.0 (2026-12-09)
+-------------------
+
+0.42.2 (2026-11-03)
+-------------------
+
+0.42.1 (2026-10-23)
+-------------------
+* Remove ADD_LINTER_TESTS from generated-code lint on interface packages (`#1343 <https://github.com/ros2/ros2cli//issues/1343>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
 * Contributors: Michael Carroll
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.42.0 (2026-09-01)
 -------------------
 
-0.40.8 (2026-07-15)
+0.41.1 (2026-07-15)
 -------------------
-* Update template to use c17 and c++20 (`#1221 <https://github.com/ros2/ros2cli//issues/1221>`_) (`#1228 <https://github.com/ros2/ros2cli//issues/1228>`_)
-* Contributors: mergify[bot]
+
+0.41.0 (2026-05-06)
+-------------------
+* Update template to use c17 and c++20 (`#1221 <https://github.com/ros2/ros2cli/issues/1221>`_)
+* Contributors: Maurice Alexander Purnawan
 
 0.40.7 (2026-04-30)
 -------------------

@@ -2,23 +2,41 @@
 Changelog for package ros2component
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2component: accept container names without the leading slash (`#1436 <https://github.com/ros2/ros2cli/issues/1436>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2component: sort types and keep the case of error messages (`#1437 <https://github.com/ros2/ros2cli/issues/1437>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2component (`#1434 <https://github.com/ros2/ros2cli/issues/1434>`_)
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
 -------------------
-* Merge pull request `#1232 <https://github.com/ros2/ros2cli//issues/1232>`_ from ros2/mergify/bp/lyrical/pr-1227
+
+0.42.1 (2026-10-23)
+-------------------
+* Add --executor-type and --isolated to ros2 component standalone (`#1310 <https://github.com/ros2/ros2cli//issues/1310>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Maurice Alexander Purnawan, Michael Carroll
+
+0.42.0 (2026-09-01)
+-------------------
+
+0.41.1 (2026-07-15)
+-------------------
+* add "--log-level" option for "ros2 component load" (`#1212 <https://github.com/ros2/ros2cli//issues/1212>`_)
 * Add unit tests for sub-command tab completers (`#1227 <https://github.com/ros2/ros2cli//issues/1227>`_)
-* Contributors: MzKyle, Skyler Medeiros
+* Contributors: MzKyle, Peng Wang
+
+0.41.0 (2026-05-06)
+-------------------
 
 0.40.7 (2026-04-30)
 -------------------

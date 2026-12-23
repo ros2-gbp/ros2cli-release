@@ -30,12 +30,16 @@ class ListVerb(VerbExtension):
             '-a', '--all', action='store_true',
             help='Display all nodes even hidden ones')
         parser.add_argument(
-            '-c', '--count-nodes', action='store_true',
+            '-c', '--count-nodes', '--count', action='store_true',
             help='Only display the number of nodes discovered')
 
     def main(self, *, args):
         with NodeStrategy(args) as node:
             node_names = get_node_names(node=node, include_hidden_nodes=args.all)
+            # Without a daemon, the command creates its own node: don't list it.
+            if node.daemon_node is None:
+                own_name = node.direct_node.get_fully_qualified_name()
+                node_names = [n for n in node_names if n.full_name != own_name]
 
         if args.count_nodes:
             print(len(node_names))

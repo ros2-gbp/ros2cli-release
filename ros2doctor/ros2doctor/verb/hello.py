@@ -13,11 +13,14 @@
 # limitations under the License.
 
 from argparse import ArgumentTypeError
+import ipaddress
 import os
 import re
+import select
 import socket
 import struct
 import threading
+import time
 
 import rclpy
 from rclpy.duration import Duration
@@ -41,13 +44,23 @@ def positive(type_):
         except ValueError:
             value = -1
         if value <= 0:
-            raise ArgumentTypeError('value must be a positive {type_.__name__}')
+            raise ArgumentTypeError(f'value must be a positive {type_.__name__}')
         return value
     return _coerce
 
 
 positive_float = positive(float)
 positive_int = positive(int)
+
+
+def multicast_address(string):
+    try:
+        address = ipaddress.IPv4Address(string)
+    except ipaddress.AddressValueError:
+        raise ArgumentTypeError('value must be an IPv4 multicast address') from None
+    if not address.is_multicast:
+        raise ArgumentTypeError('value must be an IPv4 multicast address')
+    return string
 
 
 class HelloVerb(VerbExtension):
@@ -62,7 +75,7 @@ class HelloVerb(VerbExtension):
 
     def add_arguments(self, parser, cli_name):
         parser.add_argument(
-            '-t', '--topic', nargs='?', default='/canyouhearme',
+            '-t', '--topic', default='/canyouhearme',
             help="Name of ROS topic to publish to (default: '/canyouhearme')")
         parser.add_argument(
             '-ep', '--emit-period', metavar='N', type=positive_float, default=0.1,
@@ -70,6 +83,12 @@ class HelloVerb(VerbExtension):
         parser.add_argument(
             '-pp', '--print-period', metavar='N', type=positive_float, default=1.0,
             help='Time period to print summary table (default: 1.0s)')
+        parser.add_argument(
+            '--group', type=multicast_address, default=DEFAULT_GROUP,
+            help=f'Multicast group address (default: {DEFAULT_GROUP})')
+        parser.add_argument(
+            '--port', type=positive_int, default=DEFAULT_PORT,
+            help=f'Multicast port (default: {DEFAULT_PORT})')
         parser.add_argument(
             '--ttl', type=positive_int,
             help='TTL for multicast send (default: None)')
@@ -83,9 +102,11 @@ class HelloVerb(VerbExtension):
         with DirectNode(args, node_name=NODE_NAME_PREFIX + '_node') as node:
             publisher = HelloPublisher(node, args.topic, summary_table)
             subscriber = HelloSubscriber(node, args.topic, summary_table)
-            sender = HelloMulticastUDPSender(summary_table, ttl=args.ttl)
-            receiver = HelloMulticastUDPReceiver(summary_table)
-            receiver_thread = threading.Thread(target=receiver.recv)
+            sender = HelloMulticastUDPSender(
+                summary_table, group=args.group, port=args.port, ttl=args.ttl)
+            receiver = HelloMulticastUDPReceiver(
+                summary_table, group=args.group, port=args.port)
+            receiver_thread = threading.Thread(target=receiver.recv, daemon=True)
             receiver_thread.start()
 
             executor = SingleThreadedExecutor()
@@ -108,14 +129,18 @@ class HelloVerb(VerbExtension):
                 while rclpy.ok():
                     current_time = clock.now()
                     if (current_time - prev_time) > print_period:
-                        summary_table.format_print_summary(args.topic, args.print_period)
+                        summary_table.format_print_summary(
+                            args.topic, args.print_period,
+                            group=args.group, port=args.port)
                         summary_table.reset()
                         prev_time = current_time
                     publisher.publish()
                     sender.send()
                     emit_rate.sleep()
                     if args.once:
-                        summary_table.format_print_summary(args.topic, args.print_period)
+                        summary_table.format_print_summary(
+                            args.topic, args.print_period,
+                            group=args.group, port=args.port)
                         break
             except KeyboardInterrupt:
                 pass
@@ -194,8 +219,10 @@ class HelloMulticastUDPSender:
 class HelloMulticastUDPReceiver:
     """Receive 'hello' messages over a multicast UDP socket."""
 
+    # Seconds between two checks of whether the receiver was shut down
+    POLL_PERIOD = 0.1
+
     def __init__(self, summary_table, group=DEFAULT_GROUP, port=DEFAULT_PORT, timeout=None):
-        self._dummy_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
         try:
             self._socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -206,38 +233,42 @@ class HelloMulticastUDPReceiver:
                 pass
             self._socket.bind(('', port))
 
-            self._socket.settimeout(timeout)
-
             self._mreq = struct.pack('4sl', socket.inet_aton(group), socket.INADDR_ANY)
             self._socket.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, self._mreq)
         except Exception:
-            self._dummy_socket.close()
             self._socket.close()
             raise
+        self._timeout = timeout
         self._is_shutdown = False
         self._summary_table = summary_table
         self._group = group
         self._port = port
 
     def recv(self):
-        try:
-            while not self._is_shutdown:
+        """Receive messages until shut down, or until no message arrives for `timeout` s."""
+        last_receive_time = time.monotonic()
+        while not self._is_shutdown:
+            # Wait with a timeout, so that a shutdown is noticed even when no message arrives
+            try:
+                ready, _, _ = select.select([self._socket], [], [], self.POLL_PERIOD)
+                if not ready:
+                    if (self._timeout is not None and
+                            time.monotonic() - last_receive_time >= self._timeout):
+                        return
+                    continue
                 data, _ = self._socket.recvfrom(4096)
-                data = data.decode('utf-8')
-                sender_hostname = data.split()[-1]
-                if sender_hostname != socket.gethostname():
-                    self._summary_table.increment_receive(sender_hostname)
-        except socket.timeout:
-            pass
+            except (OSError, ValueError):
+                # The socket was closed by shutdown()
+                return
+            last_receive_time = time.monotonic()
+            words = data.decode('utf-8', errors='replace').split()
+            if words and words[-1] != socket.gethostname():
+                self._summary_table.increment_receive(words[-1])
 
     def shutdown(self):
         if self._is_shutdown:
             return
         self._is_shutdown = True
-        self._dummy_socket.sendto(
-            f'{socket.gethostname()}'.encode('utf-8'), ('127.0.0.1', self._port)
-        )
-        self._dummy_socket.close()
         self._socket.setsockopt(socket.IPPROTO_IP, socket.IP_DROP_MEMBERSHIP, self._mreq)
         self._socket.close()
 

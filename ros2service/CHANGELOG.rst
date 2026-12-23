@@ -2,25 +2,43 @@
 Changelog for package ros2service
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* Print ros2 service echo notice to stderr and fix help texts (`#1415 <https://github.com/ros2/ros2cli/issues/1415>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Honor ros2 service --include-hidden-services in list and find (`#1414 <https://github.com/ros2/ros2cli/issues/1414>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Fix QoS liveliness and invalid YAML in ros2 service call (`#1413 <https://github.com/ros2/ros2cli/issues/1413>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2service (`#1412 <https://github.com/ros2/ros2cli/issues/1412>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
 -------------------
-* Merge pull request `#1246 <https://github.com/ros2/ros2cli//issues/1246>`_ from ros2/mergify/bp/lyrical/pr-1244
+
+0.42.1 (2026-10-23)
+-------------------
+* Add --count alias to list, find and nodes verbs (`#1312 <https://github.com/ros2/ros2cli//issues/1312>`_)
+* Remove unused main args from test fixtures (`#1299 <https://github.com/ros2/ros2cli//issues/1299>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Danil Belov, Elan Hasson, Michael Carroll
+
+0.42.0 (2026-09-01)
+-------------------
+
+0.41.1 (2026-07-15)
+-------------------
 * Remove fzf interactive selection for services (`#1244 <https://github.com/ros2/ros2cli//issues/1244>`_)
-* Merge pull request `#1232 <https://github.com/ros2/ros2cli//issues/1232>`_ from ros2/mergify/bp/lyrical/pr-1227
 * Add unit tests for sub-command tab completers (`#1227 <https://github.com/ros2/ros2cli//issues/1227>`_)
-* Contributors: MzKyle, Skyler Medeiros, Tony Najjar
+* Contributors: MzKyle, Tony Najjar
+
+0.41.0 (2026-05-06)
+-------------------
 
 0.40.7 (2026-04-30)
 -------------------

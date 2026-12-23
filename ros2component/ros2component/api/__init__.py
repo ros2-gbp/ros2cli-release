@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from collections import namedtuple
+import os
 import subprocess
 
 from ament_index_python import get_resource
@@ -23,6 +24,7 @@ import composition_interfaces.srv
 import rcl_interfaces.msg
 
 import rclpy
+from rclpy.logging import get_logging_severity_from_string
 from rclpy.parameter import get_parameter_value
 from rclpy.task import Future
 
@@ -33,6 +35,11 @@ from ros2pkg.api import get_executable_paths
 from ros2pkg.api import PackageNotFound
 
 COMPONENTS_RESOURCE_TYPE = 'rclcpp_components'
+
+
+def _capitalize_first(text):
+    # str.capitalize() would also lowercase the rest of the text
+    return text[:1].upper() + text[1:]
 
 
 def get_package_names_with_component_types():
@@ -229,7 +236,14 @@ def load_component_into_container(
         if node_namespace is not None:
             request.node_namespace = node_namespace
         if log_level is not None:
-            request.log_level = log_level
+            try:
+                severity = get_logging_severity_from_string(log_level)
+            except RuntimeError:
+                raise RuntimeError(
+                    f"Invalid log level '{log_level}'. "
+                    'Valid values are: debug, info, warn, error, fatal'
+                )
+            request.log_level = int(severity)
         if remap_rules is not None:
             request.remap_rules = remap_rules
         if parameters is not None:
@@ -254,7 +268,8 @@ def load_component_into_container(
                 f'{remote_container_node_name!r} container (timeout: {timeout}s)')
         response = future.result()
         if not response.success:
-            raise RuntimeError('Failed to load component: ' + response.error_message.capitalize())
+            raise RuntimeError(
+                'Failed to load component: ' + _capitalize_first(response.error_message))
         return response.unique_id, response.full_node_name
     finally:
         node.destroy_client(load_node_client)
@@ -365,7 +380,11 @@ def add_component_arguments(parser):
     argument.completer = ComponentTypeNameCompleter(package_name_key='package_name')
     parser.add_argument('-n', '--node-name', help='Component node name')
     parser.add_argument('--node-namespace', help='Component node namespace')
-    parser.add_argument('--log-level', help='Component node log level')
+    parser.add_argument(
+        '--log-level', type=str.lower,
+        choices=['debug', 'info', 'warn', 'error', 'fatal'],
+        help='Component node log level (debug, info, warn, error, fatal)'
+    )
     parser.add_argument(
         '-r', '--remap-rule', action='append', dest='remap_rules',
         help="Component node remapping rules, in the 'from:=to' form"
@@ -380,17 +399,29 @@ def add_component_arguments(parser):
     )
 
 
-def run_standalone_container(*, container_node_name):
-    """Run a standalone component container."""
+def run_standalone_container(*, container_node_name, executor_type=None, isolated=False):
+    """
+    Run a standalone component container.
+
+    :param container_node_name: name of the container node
+    :param executor_type: executor for the container ('single-threaded',
+      'multi-threaded' or 'events-cbg'), or None for the container's default
+    :param isolated: whether each component gets its own executor
+    """
     try:
         paths = get_executable_paths(package_name='rclcpp_components')
     except PackageNotFound:
         raise RuntimeError("Package 'rclcpp_components' not found")
 
-    executable_path = next((p for p in paths if 'component_container' in p), None)
+    executable_path = next(
+        (p for p in paths if os.path.basename(p) == 'component_container'), None)
     if executable_path is None:
         raise RuntimeError('No component container node found!')
 
-    return subprocess.Popen([
-        executable_path, '--ros-args', '-r', '__node:=' + container_node_name
-    ])
+    cmd = [executable_path]
+    if executor_type is not None:
+        cmd += ['--executor-type', executor_type]
+    if isolated:
+        cmd.append('--isolated')
+    cmd += ['--ros-args', '-r', '__node:=' + container_node_name]
+    return subprocess.Popen(cmd)

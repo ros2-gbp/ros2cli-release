@@ -2,19 +2,42 @@
 Changelog for package ros2lifecycle
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2lifecycle: accept --include-hidden-nodes in nodes (`#1441 <https://github.com/ros2/ros2cli/issues/1441>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2lifecycle: exit with an error when a transition fails (`#1439 <https://github.com/ros2/ros2cli/issues/1439>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* ros2lifecycle: apply --timeout while waiting for the services (`#1440 <https://github.com/ros2/ros2cli/issues/1440>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2lifecycle (`#1438 <https://github.com/ros2/ros2cli/issues/1438>`_)
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
+-------------------
+
+0.42.1 (2026-10-23)
+-------------------
+* Improve lifecycle set transition help (`#1271 <https://github.com/ros2/ros2cli//issues/1271>`_)
+* Add --count alias to list, find and nodes verbs (`#1312 <https://github.com/ros2/ros2cli//issues/1312>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Elan Hasson, Michael Carroll, Sylvester Kaczmarek
+
+0.42.0 (2026-09-01)
+-------------------
+* Test ros2 lifecycle output streams (`#1266 <https://github.com/ros2/ros2cli/issues/1266>`_)
+* Contributors: Miko Parkkinen
+
+0.41.1 (2026-07-15)
+-------------------
+
+0.41.0 (2026-05-06)
 -------------------
 
 0.40.7 (2026-04-30)

@@ -3,7 +3,7 @@ from setuptools import setup
 
 setup(
     name='ros2cli',
-    version='0.40.12',
+    version='0.44.0',
     packages=find_packages(exclude=['test']),
     extras_require={
         'completion': ['argcomplete'],
@@ -29,8 +29,8 @@ setup(
     zip_safe=False,
     author='Dirk Thomas',
     author_email='dthomas@osrfoundation.org',
-    maintainer='Audrow Nash, Geoffrey Biggs',
-    maintainer_email='audrow@openrobotics.org, geoff@openrobotics.org',
+    maintainer='Geoffrey Biggs',
+    maintainer_email='geoff@openrobotics.org',
     url='https://github.com/ros2/ros2cli/tree/master/ros2cli',
     download_url='https://github.com/ros2/ros2cli/releases',
     keywords=[],
@@ -43,7 +43,7 @@ setup(
     long_description="""\
 The framework provides a single command line script which can be extended with
 commands and verbs.""",
-    license='Apache License, Version 2.0',
+    license='Apache-2.0',
     entry_points={
         'ros2cli.command': [
             'daemon = ros2cli.command.daemon:DaemonCommand',

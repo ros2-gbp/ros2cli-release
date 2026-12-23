@@ -16,20 +16,20 @@ from typing import Literal
 
 from ros2action.api import get_action_clients_and_servers
 from ros2action.api import get_action_names
-from ros2cli.node.direct import DirectNode
+from ros2cli.node.strategy import NodeStrategy
 from ros2doctor.api import DoctorReport
 from ros2doctor.api import Report
 
 
 class ActionReport(DoctorReport):
-    """Report service related information."""
+    """Report action related information."""
 
     def category(self) -> Literal['action']:
         return 'action'
 
     def report(self) -> Report:
         report = Report('ACTION LIST')
-        with DirectNode(None) as node:
+        with NodeStrategy(None) as node:
             to_be_reported = get_action_names(node=node)
             if not to_be_reported:
                 report.add_to_report('action', 'none')
@@ -38,10 +38,10 @@ class ActionReport(DoctorReport):
                 return report
 
             for action_name in to_be_reported:
-                clients, server = get_action_clients_and_servers(node=node,
-                                                                 action_name=action_name)
+                clients, servers = get_action_clients_and_servers(node=node,
+                                                                  action_name=action_name)
                 report.add_to_report('action', action_name)
-                report.add_to_report('action server count', len(clients))
-                report.add_to_report('action client count', len(server))
+                report.add_to_report('action server count', len(servers))
+                report.add_to_report('action client count', len(clients))
 
         return report

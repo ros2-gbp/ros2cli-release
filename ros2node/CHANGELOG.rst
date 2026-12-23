@@ -2,23 +2,49 @@
 Changelog for package ros2node
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.40.12 (2026-12-23)
---------------------
+0.44.0 (2026-12-23)
+-------------------
+* Move Audrow Nash from maintainer to author (`#1471 <https://github.com/ros2/ros2cli/issues/1471>`_)
+* ros2node: don't list the node of the command itself (`#1453 <https://github.com/ros2/ros2cli/issues/1453>`_)
+  When the daemon was not running, `ros2 node list -a` started it and
+  used a temporary node of its own, `/_ros2cli\_<pid>`, which was listed
+  (and counted with -c) together with the other nodes. The next run used
+  the daemon and did not show it. The same happened with --no-daemon.
+  Leave this node out of the list.
+  Fixes `#465 <https://github.com/ros2/ros2cli/issues/465>`_.
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Accept node names without leading slash in ros2 node info (`#1411 <https://github.com/ros2/ros2cli/issues/1411>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation for ros2node (`#1410 <https://github.com/ros2/ros2cli/issues/1410>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Audrow Nash
 
-0.40.11 (2026-12-07)
---------------------
-
-0.40.10 (2026-10-23)
---------------------
-
-0.40.9 (2026-09-01)
+0.43.0 (2026-12-09)
 -------------------
 
-0.40.8 (2026-07-15)
+0.42.2 (2026-11-03)
 -------------------
-* Merge pull request `#1232 <https://github.com/ros2/ros2cli//issues/1232>`_ from ros2/mergify/bp/lyrical/pr-1227
+* Add color output utilities and tests (`#1248 <https://github.com/ros2/ros2cli//issues/1248>`_)
+* Contributors: Peng Wang
+
+0.42.1 (2026-10-23)
+-------------------
+* Add --count alias to list, find and nodes verbs (`#1312 <https://github.com/ros2/ros2cli//issues/1312>`_)
+* Remove unused main args from test fixtures (`#1299 <https://github.com/ros2/ros2cli//issues/1299>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1297 <https://github.com/ros2/ros2cli//issues/1297>`_)
+* Contributors: Danil Belov, Elan Hasson, Michael Carroll
+
+0.42.0 (2026-09-01)
+-------------------
+
+0.41.1 (2026-07-15)
+-------------------
 * Add unit tests for sub-command tab completers (`#1227 <https://github.com/ros2/ros2cli//issues/1227>`_)
-* Contributors: MzKyle, Skyler Medeiros
+* Contributors: MzKyle
+
+0.41.0 (2026-05-06)
+-------------------
 
 0.40.7 (2026-04-30)
 -------------------
